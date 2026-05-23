@@ -1,0 +1,61 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="card shadow-sm" style="width: 100%; max-width: 460px;">
+    <div class="card-body p-4">
+      <h4 class="card-title mb-4">Create an account</h4>
+
+      @if (error()) {
+        <div class="alert alert-danger py-2">{{ error() }}</div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="row g-3 mb-3">
+          <div class="col">
+            <label class="form-label">First name</label>
+            <input type="text" class="form-control" formControlName="firstName"
+              [class.is-invalid]="invalid('firstName')">
+            @if (invalid('firstName')) {
+              <div class="invalid-feedback">First name is required.</div>
+            }
+          </div>
+          <div class="col">
+            <label class="form-label">Last name</label>
+            <input type="text" class="form-control" formControlName="lastName"
+              [class.is-invalid]="invalid('lastName')">
+            @if (invalid('lastName')) {
+              <div class="invalid-feedback">Last name is required.</div>
+            }
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email address</label>
+          <input type="email" class="form-control" formControlName="email"
+            [class.is-invalid]="invalid('email')">
+          @if (invalid('email')) {
+            <div class="invalid-feedback">Enter a valid email address.</div>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" formControlName="password"
+            [class.is-invalid]="invalid('password')">
+          @if (invalid('password')) {
+            <div class="invalid-feedback">
+              @if (form.get('password')?.errors?.['required']) { Password is required. }
+              @else { Password must be at least 8 characters. }
+            </div>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100" [disabled]="form.invalid">
+          Create account
+        </button>
+      </form>
+
+      <p class="text-center mt-3 mb-0 text-muted small">
+        Already have an account? <a routerLink="/login">Sign in</a>
+      </p>
+    </div>
+  </div>
+</div>

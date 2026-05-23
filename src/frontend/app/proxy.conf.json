@@ -1,0 +1,6 @@
+{
+  "/auth": { "target": "http://localhost:5247", "secure": false, "changeOrigin": true },
+  "/users": { "target": "http://localhost:5247", "secure": false, "changeOrigin": true },
+  "/health": { "target": "http://localhost:5247", "secure": false, "changeOrigin": true },
+  "/alive": { "target": "http://localhost:5247", "secure": false, "changeOrigin": true }
+}

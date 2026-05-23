@@ -1,0 +1,18 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" routerLink="/">Ballast</a>
+    @if (auth.isAuthenticated()) {
+      <div class="d-flex align-items-center gap-3">
+        <a class="nav-link text-white" routerLink="/users" routerLinkActive="fw-semibold">
+          Users
+        </a>
+        <button class="btn btn-outline-light btn-sm" (click)="auth.logout()">
+          Logout
+        </button>
+      </div>
+    }
+  </div>
+</nav>
+
+<app-loading-spinner />
+<router-outlet />

@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/backend/">
+    <Project Path="src/backend/api/api.csproj" />
+    <Project Path="src/backend/application/application.csproj" />
+    <Project Path="src/backend/aspire/aspire.csproj" />
+    <Project Path="src/backend/domain/domain.csproj" />
+    <Project Path="src/backend/infrastructure/infrastructure.csproj" />
+    <Project Path="src/backend/serviceDefaults/serviceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/src/frontend/" />
+  <Folder Name="/test/">
+    <Project Path="test/endpointTest/endpointTest.csproj" />
+    <Project Path="test/integrationTest/integrationTest.csproj" />
+    <Project Path="test/unitTest/unitTest.csproj" />
+  </Folder>
+</Solution>

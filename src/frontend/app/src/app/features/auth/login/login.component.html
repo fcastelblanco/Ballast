@@ -1,0 +1,39 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="card shadow-sm" style="width: 100%; max-width: 420px;">
+    <div class="card-body p-4">
+      <h4 class="card-title mb-4">Sign in to Ballast</h4>
+
+      @if (error()) {
+        <div class="alert alert-danger py-2">{{ error() }}</div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="mb-3">
+          <label class="form-label">Email address</label>
+          <input type="email" class="form-control" formControlName="email"
+            [class.is-invalid]="invalid('email')">
+          @if (invalid('email')) {
+            <div class="invalid-feedback">Enter a valid email address.</div>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" formControlName="password"
+            [class.is-invalid]="invalid('password')">
+          @if (invalid('password')) {
+            <div class="invalid-feedback">Password is required.</div>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100" [disabled]="form.invalid">
+          Sign in
+        </button>
+      </form>
+
+      <p class="text-center mt-3 mb-0 text-muted small">
+        Don't have an account? <a routerLink="/register">Register</a>
+      </p>
+    </div>
+  </div>
+</div>
